@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load render_partial %}
+{% load filters %}
 {% block title %}
 home
 {% endblock %}
@@ -41,7 +43,7 @@ home
             <div class="main-content">
               <div class="row">
                 <div class="col-lg-8">
-                  <span>TiBlog HTML Template</span>
+                  <span>{% current_time '%Y-%m-%d' %}</span>
                   <h4>Modern Dark Design For Blog!</h4>
                 </div>
                 <div class="col-lg-4">
@@ -63,7 +65,7 @@ home
           <div class="col-lg-8">
             <div class="all-blog-posts">
               <div class="row">
-                {% for post in recent %}
+                {% for post in recent_articles %}
                 <div class="col-lg-12">
                   <div class="blog-post">
                     <div class="blog-thumb">
@@ -77,7 +79,7 @@ home
                         <li><a href="#">{{ post.updated }}</a></li>
                         <li><a href="#">12 Comments</a></li>
                       </ul>
-                      <p>{{ post.body }}</p>
+                      <p>{{ post.body|cutter:30 }}</p>
                       <div class="post-options">
                         <div class="row">
                           <div class="col-6">
@@ -111,7 +113,7 @@ home
           </div>
           
         
-          {% include 'includes/sidebar.html' %}
+          {% render_partial 'home_app:sidebar_partial' %}
         </div>
       </div>
     </section>

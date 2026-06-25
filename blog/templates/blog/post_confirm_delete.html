@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    
+</head>
+<body>
+   <div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title text-danger">
+                        <i class="bi bi-exclamation-triangle-fill"></i> حذف پست
+                    </h4>
+                    <p class="card-text">
+                        آیا مطمئن هستید که می‌خواهید پست <strong>"{{ object.title }}"</strong> را حذف کنید؟ 
+                        <br>
+                        <small class="text-muted">این عملیات غیرقابل بازگشت است.</small>
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <!-- اگر فرم شما فیلد اضافه‌ای ندارد، این خط اختیاری است -->
+                        {{ form.as_p }}
+
+                        <div class="d-flex gap-2 mt-3">
+                            <button type="submit" class="btn btn-danger px-4">بله، حذف کن</button>
+                            <a href="{% url 'blog:post_list' %}" class="btn btn-secondary px-4">انصراف</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
